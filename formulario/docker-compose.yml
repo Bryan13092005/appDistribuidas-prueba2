@@ -1,0 +1,54 @@
+version: '3'
+services:
+  mysql_prueba_primario:
+    image: mysql:8.0
+    container_name: prueba-primario
+    ports:
+      - 3306:3306
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: informacion
+    command: --server-id=1 --log-bin=mysql-bin --binlog-do-db=informacion
+    volumes:
+      - primario_data:/var/lib/mysql
+  
+  mysql_prueba_secundaria:
+    image: mysql:8.0
+    container_name: prueba-secundaria
+    ports:
+      - 3307:3306
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: informacion
+    command: --server-id=2 --log-bin=mysql-bin --binlog-do-db=informacion
+    volumes:
+      - secundario_data:/var/lib/mysql
+  
+  phpmyadmin:
+    image: phpmyadmin
+    container_name: gestorBD_prueba2
+    ports:
+      - 8080:80
+    environment:
+      PMA_HOSTS: 'mysql_prueba_primario,mysql_prueba_secundaria'
+      PMA_ARBITRARY: 1
+    
+  python:
+    container_name: servidor_web1
+    build:
+      context: ./appweb-1
+      dockerfile: Dockerfile
+    ports:
+      - 8081:5000
+
+  python2:
+    container_name: servidor_web_replica
+    build:
+      context: ./appweb-2
+      dockerfile: Dockerfile
+    ports:
+      - 8082:5000
+
+volumes:
+  primario_data:
+  secundario_data:
