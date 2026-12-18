@@ -29,18 +29,6 @@ Desde esta carpeta, construir las imágenes e iniciar los servicios:
 docker compose up -d --build
 ```
 
-Consultar el estado:
-
-```sh
-docker compose ps -a
-```
-
-Si un contenedor no está activo, revisar sus registros:
-
-```sh
-docker compose logs --tail=100
-```
-
 Para detener los servicios sin eliminar los volúmenes de datos:
 
 ```sh
@@ -86,36 +74,44 @@ Por lo tanto, se comprobó parcialmente el funcionamiento, pero **no se puede af
 
 ## Evidencias
 
-Guarda las capturas en una carpeta `evidencias/` junto a este README y reemplaza cada marcador por la ruta de la imagen correspondiente.
-
 ### 1. Funcionamiento simultáneo de los contenedores
 
-Captura de `docker compose ps` con los cuatro contenedores principales en ejecución. Este Compose define además phpMyAdmin, por lo que, si se incluye en la captura, aparecerán cinco.
+<img width="1018" height="165" alt="image" src="https://github.com/user-attachments/assets/6716f505-4ac6-4d84-9db0-89dc1e8f989e" />
 
-<!-- Agregar evidencia: evidencias/01-contenedores.png -->
+
+<img width="1025" height="126" alt="image" src="https://github.com/user-attachments/assets/6a1c4f6b-7dd8-4fbc-be65-a0b49f587ad2" />
 
 ### 2. Registro desde ambas aplicaciones web
 
 Capturas de los formularios y de los registros enviados desde cada aplicación.
 
-<!-- Agregar evidencia: evidencias/02-registro-aplicacion-1.png -->
+<img width="953" height="309" alt="image" src="https://github.com/user-attachments/assets/5003b90f-78a3-483f-a75e-a635d9537638" />
 
-<!-- Agregar evidencia: evidencias/03-registro-aplicacion-2.png -->
+
+<img width="723" height="534" alt="image" src="https://github.com/user-attachments/assets/bea18cf8-23e7-4870-a4a6-50f98e902ad1" />
+
+
 
 ### 3. Replicación entre los nodos primario y secundario
 
-Captura que muestre el mismo registro en el nodo primario y en el secundario, o el estado de replicación junto con los datos correspondientes.
+<img width="893" height="400" alt="image" src="https://github.com/user-attachments/assets/61bd5992-83b7-4ae9-aebf-def190171e9d" />
 
-<!-- Agregar evidencia: evidencias/04-replicacion-primario-secundario.png -->
+<img width="821" height="597" alt="image" src="https://github.com/user-attachments/assets/4ee6dcb8-cbf6-466e-ba1c-b0915b25d592" />
+
+<img width="892" height="475" alt="image" src="https://github.com/user-attachments/assets/2d5c2109-ac14-4058-b33a-d13059a26ad6" />
+
+<img width="1009" height="204" alt="image" src="https://github.com/user-attachments/assets/018f2192-03f7-4e71-96f1-16f8c22787a3" />
+
 
 ### 4. Simulación del fallo y funcionamiento de la instancia restante
 
-Captura de la simulación del fallo y de la instancia que permanece disponible. No presentar esta prueba como aprobada hasta comprobar el comportamiento de la aplicación y la base de datos durante la caída.
+<img width="994" height="168" alt="image" src="https://github.com/user-attachments/assets/f9e61074-84a9-4e85-9d10-12fa70a08452" />
 
-<!-- Agregar evidencia: evidencias/05-fallo-instancia-restante.png -->
+<img width="961" height="399" alt="image" src="https://github.com/user-attachments/assets/f5b95855-6b3c-455c-a52b-8d426ed4eb52" />
 
 ### 5. Replicación de registros posteriores al fallo
 
-Captura del registro creado después de la simulación y de su presencia en el nodo que corresponda tras recuperar o reconfigurar la replicación.
+<img width="980" height="371" alt="image" src="https://github.com/user-attachments/assets/5e46aa5e-5735-4ad3-a3e9-0d1f99899f30" />
 
-<!-- Agregar evidencia: evidencias/06-registros-posteriores-al-fallo.png -->
+<img width="1095" height="96" alt="image" src="https://github.com/user-attachments/assets/015a912f-885a-4680-918a-50a374bf3eb6" />
+
